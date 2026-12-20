@@ -2,9 +2,11 @@
 
 **College cybersecurity competition · Jeopardy pilot proposal**
 
-In this capture the flag (CTF) competition, student teams choose cybersecurity puzzles and submit short answers called *flags* for points. For example, a team might compare log entries to reconstruct what happened and explain which clues led them to the answer.
+Imagine two student teams investigating the same incident on a practice website. One team changes a setting to test a theory. The other team’s website stays exactly as it was. Both teams can experiment without touching college systems.
 
-**[Two-page faculty guide (PDF)](CTF-Outpost-Faculty-Guide.pdf)** &nbsp; · &nbsp; [AWS overview](#how-aws-supports-the-event) &nbsp; · &nbsp; [Student experience](#what-students-do) &nbsp; · &nbsp; [College checklist](#what-the-college-confirms)
+That is one example of a live challenge in **CTF Outpost**, a capture the flag (CTF) competition for college clubs. Teams choose cybersecurity puzzles in any order and submit short answers called *flags* for points. Students practise interpreting evidence, testing ideas and explaining their reasoning to teammates.
+
+**[Three-page faculty guide (PDF)](CTF-Outpost-Faculty-Guide.pdf)** &nbsp; · &nbsp; [AWS overview](#how-aws-supports-the-event) &nbsp; · &nbsp; [Student experience](#what-students-do) &nbsp; · &nbsp; [College checklist](#what-the-college-confirms)
 
 This proposal describes a pilot in development. The event date, challenge list, capacity and fee will be agreed with the college. Live challenges depend on a successful rehearsal.
 
@@ -21,6 +23,16 @@ This proposal describes a pilot in development. The event date, challenge list, 
 
 The main inputs to a quote are the number of teams, event length, amount of original content and how many live challenges must run at the same time.
 
+### What students could work on
+
+These examples illustrate how the club can select tasks for different experience levels. The final challenge list is agreed before the event.
+
+| Example task | What the team does | Skill practised |
+| --- | --- | --- |
+| Reconstruct a timeline | Compare time-stamped entries in a fictional activity log and put events in order. | Evidence analysis |
+| Check a claim | Compare supplied public records and identify which source supports a statement. | Source evaluation |
+| Investigate a practice website | Compare expected and observed behaviour in a private copy of a fictional site. | Collaborative testing |
+
 ## How challenges reach students
 
 ![The NOXdev. team writes and tests the puzzles, rehearses the event privately and publishes the approved set at the agreed time.](images/challenge-release.png)
@@ -32,11 +44,16 @@ The main inputs to a quote are the number of teams, event length, amount of orig
 
 ## How AWS supports the event
 
-The proposed setup uses **AWS in Mumbai, India**. Students sign in to one competition website. The website handles team accounts, downloads, submissions and the scoreboard. Live puzzles run separately so the competition records stay outside the practice environment.
+The proposed setup uses **Amazon Web Services in Mumbai, India**. Students and NOXdev. staff enter through the same portal with different permissions. Students can work on the released challenges. Only authorised staff can publish or change them.
 
-![Proposed AWS setup in Mumbai. The competition site manages teams and scores. A separate live challenge service provides Team A and Team B with their own private containers.](images/team-workspaces.png)
+![Students and staff sign in to the competition portal. It checks submissions for the scoreboard, supplies files for local work and opens separate live containers for Team A and Team B.](images/team-workspaces.png)
 
-A **container** is a private running copy of a live puzzle. If two teams open the same practice website, Team A can change a setting or stop its copy while Team B continues working. Teammates share their own copy and countdown.
+**How to read the diagram**
+
+- **Competition portal and scoring.** The website on Amazon EC2 manages sign-in, team membership and scores. Both file and live challenges use this scoreboard. Earned points remain when a workspace closes.
+- **File challenges.** A team downloads a puzzle to a laptop. Students can keep working locally without occupying a live slot.
+- **Live challenges.** Amazon EKS manages the private workspaces. A *container* is one running copy of a challenge. Members of the same team share a copy and countdown. Other teams receive their own copies.
+- **Event support.** The proposed setup uses Amazon CloudWatch to help organisers spot service problems and Amazon S3 for private backups.
 
 | What happens | How we plan to manage it |
 | --- | --- |
@@ -55,6 +72,10 @@ For example, **50 teams using two live slots each could require 100 simultaneous
 4. **Submit.** Enter the flag on the competition website. The first correct submission from a team earns that team credit. Repeating it earns no additional points.
 
 **Proposed limits** — Each team may run two different live challenges at once. Each workspace starts with 60 minutes when ready. The team may add 30 minutes twice, up to the event closing time. Stopping a workspace or letting it expire frees a slot. Recorded scores remain.
+
+> **Example round**
+>
+> One student starts a live task. A teammate joins ten minutes later and sees the same workspace with 50 minutes left. They work together and submit the flag once. The team can then close its workspace and start a different task without losing its points.
 
 ## Oversight and fair play
 
